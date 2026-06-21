@@ -109,11 +109,10 @@
 				</a>
 			</div>
 		{:else}
-			<p class="eyebrow">Een uitnodiging 🔬</p>
+			<p class="eyebrow">Een uitnodiging</p>
 			<h1>Lieve Papa,<br />ga je mee naar <span class="accent">Micropia</span>?</h1>
 			<p class="lead">
-				De kleinste dieren ter wereld — bacteriën, virussen en zelfs een waterbeertje —
-				wachten op ons in Artis. Het enige museum van microben ter wereld. Zullen we samen
+				De kleinste dieren ter wereld wachten op ons in Artis Micropia: het enige museum van microben ter wereld. Zullen we samen
 				gaan kijken?
 			</p>
 

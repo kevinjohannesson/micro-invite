@@ -27,16 +27,19 @@ export const actions = {
 			return fail(500, { error: 'Er ging iets mis. Probeer het later nog eens.' });
 		}
 
+		// NOTE: HTTP header values must be Latin-1 (bytes 0-255), so no emoji in
+		// headers like Title/Tags. Emoji live in the body (UTF-8), and ntfy turns
+		// the ASCII Tags shortcodes (e.g. "microbe") into emoji icons on the title.
 		const body =
 			date === 'Een andere dag'
-				? `Papa wil graag een andere dag${note ? `: ${note}` : ' (geen voorkeur opgegeven)'}`
-				: `Papa wil naar Micropia op ${date}${note ? ` — ${note}` : ''}`;
+				? `\u{1F99B} Papa wil graag een andere dag${note ? `: ${note}` : ' (geen voorkeur opgegeven)'}`
+				: `\u{1F99B} Papa wil naar Micropia op ${date}${note ? ` — ${note}` : ''}`;
 
 		try {
 			const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
 				method: 'POST',
 				headers: {
-					Title: 'Micropia uitnodiging \u{1F99B}',
+					Title: 'Micropia uitnodiging',
 					Tags: 'microbe,tada',
 					Priority: 'high'
 				},
